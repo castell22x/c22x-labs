@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documenti legali · C22x Craft Hub</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="description" content="Guida all'uso, termini e condizioni, privacy policy, regolamento della community e procedura di segnalazione di C22x Craft Hub.">
+<style>
+  :root {
+    --bg: #060b14; --bg-soft: #0a1220; --card: #0f1828; --card-2: #13203a;
+    --text: #eef4ff; --muted: #9fb0c8; --accent: #00d4ff; --accent-2: #4ade80;
+    --line: #1e2e4a; --line-2: #2a3f66; --radius: 16px; --shadow: 0 12px 40px rgba(0,0,0,.35);
+    --max: 1100px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0; background: radial-gradient(circle at top left, #001f4d 0%, #000a1a 55%, #0059b3 130%) fixed, var(--bg);
+    color: var(--text); font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 0 16px 56px; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40; margin: 0 -16px; padding: 12px 16px;
+    background: rgba(6,11,20,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .brand .logo { width: 34px; height: 34px; border-radius: 10px; object-fit: contain; flex-shrink: 0; }
+  .brand small { display: block; color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .searchbox { flex: 1; min-width: 180px; max-width: 420px; margin-left: auto; }
+  .searchbox input { width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: 14px; }
+  .searchbox input:focus { outline: none; border-color: var(--accent); }
+  .badge-ver { background: rgba(0,212,255,.14); border: 1px solid rgba(0,212,255,.4); color: var(--accent); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  /* Layout docs */
+  .docs-layout { display: block; }
+  .sidebar { position: sticky; top: 76px; padding-top: 24px; }
+  .side-group { margin-bottom: 20px; }
+  .side-group h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .side-group a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; border-left: 3px solid transparent; }
+  .side-group a:hover { color: var(--text); background: var(--card); }
+  .toc a.active { color: var(--accent); background: rgba(0,212,255,.08); border-left-color: var(--accent); }
+  header { padding: 28px 0 8px; }
+  header .back { color: var(--muted); font-size: 14px; text-decoration: none; font-weight: 600; }
+  header .back:hover { color: var(--accent); }
+  .eyebrow { margin: 18px 0 6px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; margin: 0 0 8px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+  .toc a { background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc a.active { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,.12); }
+  section { background: linear-gradient(180deg, var(--card) 0%, var(--bg-soft) 100%); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; margin: 0 0 22px; box-shadow: var(--shadow); scroll-margin-top: 96px; }
+  section:target { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,.18), var(--shadow); }
+  .breadcrumb { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+  .breadcrumb b { color: var(--accent); }
+  h2 { font-size: 24px; margin: 0 0 10px; letter-spacing: -.01em; }
+  h2 .anchor { color: var(--muted); text-decoration: none; font-size: 18px; margin-left: 6px; opacity: 0; }
+  h2:hover .anchor { opacity: 1; color: var(--accent); }
+  h3 { font-size: 18px; margin: 24px 0 8px; color: var(--accent); scroll-margin-top: 110px; }
+  .lead { margin: 0 0 18px; font-weight: 600; font-size: 16.5px; color: #dbeafe; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); font-weight: 700; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  code { background: rgba(0,212,255,.12); border: 1px solid rgba(0,212,255,.25); padding: 1px 7px; border-radius: 6px; font-size: 14px; word-break: break-all; }
+  kbd { background: var(--card-2); border: 1px solid var(--line-2); border-bottom-width: 3px; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+  .callout strong { margin-right: 6px; }
+  .callout { border-left: 4px solid var(--accent); background: rgba(0,212,255,.08); border-radius: 0 12px 12px 0; padding: 14px 16px; margin: 0 0 16px; }
+  .callout.warn { border-color: #fbbf24; background: rgba(251,191,36,.08); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 16px; }
+  .card { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--text); display: block; }
+  .card:hover { border-color: var(--accent); }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(0,212,255,.14); color: var(--accent); border: 1px solid rgba(0,212,255,.35); }
+  .badge.green { background: rgba(74,222,128,.14); color: var(--accent-2); border-color: rgba(74,222,128,.4); }
+  .tablewrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--card-2); color: var(--accent); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  tbody tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+  details { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+  .totop { display: inline-block; margin-top: 6px; color: var(--muted); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .totop:hover { color: var(--accent); }
+  .prevnext { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 0; }
+  .prevnext a { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; flex: 1; }
+  .prevnext a:hover { border-color: var(--accent); }
+  .prevnext small { display: block; color: var(--muted); font-weight: 500; }
+  #backTop { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card-2); color: var(--text); font-size: 20px; cursor: pointer; box-shadow: var(--shadow); display: none; }
+  #backTop:hover { border-color: var(--accent); color: var(--accent); }
+  footer { color: var(--muted); font-size: 13.5px; text-align: center; padding-top: 10px; line-height: 1.6; }
+  @media (max-width: 820px) {
+    .cards { grid-template-columns: 1fr; }
+    .searchbox { order: 3; max-width: none; margin-left: 0; }
+  }
+  a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .no-results { display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 0 0 22px; color: var(--muted); }
+  .no-results b { color: var(--text); }
+  @media print { .topbar, .sidebar, #backTop, .toc { display: none !important; } body { background: #fff; color: #111; padding: 0; } section { background: #fff; box-shadow: none; color: #111; break-inside: avoid; } a { color: #111; } .lead { color: #111; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar" id="top">
+  <div class="brand"><img class="logo" src="/favicon.ico" alt="Logo C22x Craft Hub" width="34" height="34"><span>C22x Craft Hub<small>Documentazione</small></span></div>
+  <label class="searchbox"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">Cerca nei documenti</span><input id="docSearch" type="search" placeholder="Cerca nei documenti... (es. imgbb, IP, password)" aria-label="Cerca nei documenti" autocomplete="off"></label>
+  <span class="badge-ver">v2.0 &middot; 29 nov 2026</span>
+</div>
+<div class="docs-layout">
+<div class="docs-main">
+
+<header>
+  <a class="back" href="https://c22x-craft-hub.castell22x.workers.dev">&larr; Torna a C22x Craft Hub</a>
+  <h1>Documenti legali</h1>
+  <p class="sub">C22x Craft Hub &middot; ultimo aggiornamento: 29 novembre 2026 (versione 2.0)</p>
+  <nav class="toc" aria-label="Indice">
+    <a href="#guida">Guida all'uso</a>
+    <a href="#termini">Termini</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#regolamento">Regolamento</a>
+    <a href="#segnalazioni">Segnalazioni</a>
+    <a href="#panoramica">Panoramica</a>
+    <a href="#stack">Stack tecnico</a>
+    <a href="#faq">FAQ</a>
+    <a href="#problemi">Risoluzione problemi</a>
+    <a href="#glossario">Glossario</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+</header>
+
+<main>
+<p class="no-results" id="noResults" role="status">Nessun documento trovato per <b id="noResultsQuery"></b>. Prova un'altra parola (es. <i>password</i>, <i>IP</i>, <i>imgbb</i>).</p>
+
+<section id="guida">
+  <p class="breadcrumb">Docs &rsaquo; <b>Guida all'uso dell'app</b></p>
+  <h2>Guida all'uso dell'app <a class="anchor" href="#guida" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">Tutto quello che serve per usare C22x Craft Hub, passo passo. L'app &egrave; solo in tema scuro e non ha messaggi privati: per parlare con gli altri si usano i post della community e il Discord ufficiale.</p>
+
+  <p><strong>1. Accedere e creare l'account.</strong> Devi avere almeno 14 anni. Accedi con Google, GitHub, Discord o Yahoo. Al primo accesso dichiari di avere almeno 14 anni e accetti Termini e Privacy. &Egrave; consentito un solo account per persona.</p>
+
+  <p><strong>1b. Come creare un account Google, GitHub, Discord o Yahoo.</strong> Se non hai gi&agrave; un account, crearlo &egrave; gratuito e ci vogliono pochi minuti. Ti serve un'email, una password sicura e almeno 14 anni. Non condividere mai la password con nessuno, nemmeno con lo staff.</p>
+  <p><strong>Google:</strong> vai su <a href="https://accounts.google.com/signup" rel="noopener" target="_blank">accounts.google.com/signup</a>, inserisci nome e cognome, scegli il nome utente Gmail, crea una password di almeno 12 caratteri, conferma l'et&agrave; e verifica email/telefono se richiesto. Poi torna nell'app e premi Accedi con Google.</p>
+  <p><strong>GitHub:</strong> vai su <a href="https://github.com/signup" rel="noopener" target="_blank">github.com/signup</a>, inserisci email, password di almeno 15 caratteri e un nome utente pubblico senza dati personali, completa la verifica e inserisci il codice arrivato via email. Poi torna nell'app e premi Accedi con GitHub.</p>
+  <p><strong>Discord:</strong> vai su <a href="https://discord.com/register" rel="noopener" target="_blank">discord.com/register</a>, inserisci email, nome utente, password e data di nascita (qui vale il limite di 14 anni), verifica l'email col link ricevuto. Poi torna nell'app e premi Accedi con Discord.</p>
+  <p><strong>Yahoo:</strong> vai su <a href="https://login.yahoo.com/account/create" rel="noopener" target="_blank">login.yahoo.com/account/create</a>, inserisci nome, cognome, indirizzo @yahoo.com, password e data di nascita, inserisci il codice di verifica. Poi torna nell'app e premi Accedi con Yahoo.</p>
+  <div class="callout"><strong>Se non arriva il codice</strong> Controlla spam/posta indesiderata, aspetta qualche minuto e richiedi un nuovo codice. Se il nome utente &egrave; gi&agrave; preso, prova con numeri o un punto. Attiva dove possibile la verifica in due passaggi.</div>
+
+<p><strong>2. Completare il profilo.</strong> Scegli il nome visualizzato e il tuo @tag (nome utente). Puoi mettere bio, immagine del profilo e banner <strong>incollando un link (URL)</strong> nei campi appositi: non c'&egrave; pi&ugrave; il caricamento di file. L'immagine deve essere un link HTTPS, ad esempio un link che finisce con .png, .jpg o .webp. Puoi anche scegliere se mostrare la tua email alla community. Modifichi tutto da Impostazioni Profilo.</p>
+
+  <p><strong>3. Home.</strong> Dalla Home entri nel sito ufficiale C22x Craft e trovi le scorciatoie interattive: Azioni RP, Teleport, Style &amp; Skin e Supporto. Toccandole vedi subito le istruzioni.</p>
+
+  <p><strong>4. Community Post.</strong> Qui pubblichi post di testo con link, puoi mettere mi piace, commentare, eliminare i tuoi post e segnalare quelli degli altri. I post sono visibili a tutta la community. Non pubblicare contenuti vietati dal Regolamento, link pericolosi o dati personali altrui. Se un post contiene una parola vietata, viene filtrato.</p>
+
+  <p><strong>5. Server Minecraft.</strong> Nella scheda Server trovi l'indirizzo IP e il bottone per copiarlo: <strong>zetacraft-ita.aternos.me</strong>. Copia l'IP, incollalo in Minecraft e unisciti al server. Il server &egrave; ospitato su Aternos e pu&ograve; essere spento: per accenderlo usa le credenziali ufficiali pubblicate nel server Discord ufficiale. Nella stessa scheda trovi il bottone per entrare nel Discord ufficiale.</p>
+
+  <p><strong>6. Hub.</strong> Col bottone &#10024; Hub apri il cassetto Network Hub: da l&igrave; arrivi a Minecraft.it (portale esterno, con login separato), a Security (ApexLock), a C22x Wear (visualizza in 3D qualsiasi skin Minecraft) e alle Opzioni.</p>
+
+  <p><strong>7. Opzioni.</strong> In Opzioni trovi: Copia Link dell'Applicazione (per condividere l'app), Gestione Dati e Privacy (per accettare o rifiutare il salvataggio dei dati nel browser), Effetti Audio Clic (attiva o disattiva i suoni) e Documenti Developer (questa pagina, con guida e documenti legali). Non c'&egrave; pi&ugrave; la scelta del tema: l'app &egrave; solo in tema scuro.</p>
+
+  <p><strong>8. Messaggi privati.</strong> Non ci sono: C22x Mail (messaggi privati) &egrave; stato rimosso. Per contattare lo staff o un altro utente usa i post della community, il Discord ufficiale oppure scrivi a <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a>.</p>
+
+  <p><strong>9. Segnalare un problema.</strong> Se vedi un post o un comportamento che viola il Regolamento, segnalalo allo staff come spiegato in <a href="#segnalazioni">Segnalazioni e cancellazione account</a>. Per problemi urgenti (minacce, adulti che contattano minori, truffe) scrivi &laquo;URGENTE&raquo; nell'oggetto dell'email.</p>
+
+  <p><strong>10. Cancellare l'account.</strong> Puoi chiederlo in qualsiasi momento scrivendo a <a href="mailto:c22x.labs@proton.me?subject=Cancellazione%20account">c22x.labs@proton.me</a> con oggetto &laquo;Cancellazione account&raquo;. Cancelliamo profilo, post e dati entro 30 giorni.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="termini">
+  <p class="breadcrumb">Docs &rsaquo; <b>Termini e condizioni d'uso</b></p>
+  <h2>Termini e condizioni d'uso <a class="anchor" href="#termini" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">Usando C22x Craft Hub accetti queste regole: il servizio &egrave; gratuito, riservato a chi ha almeno 14 anni e offerto senza garanzie.</p>
+
+  <p><strong>1. Chi siamo.</strong> C22x Craft Hub &egrave; un'app web per la community del server Minecraft C22x Craft, gestita da Castell22x come progetto amatoriale e gratuito. Contatti: <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a>.</p>
+
+  <p><strong>2. Chi pu&ograve; usarlo.</strong> Devi avere almeno 14 anni. Sotto i 14 anni non puoi creare un account. Dichiari la tua et&agrave; al primo accesso e ti impegni a dire il vero.</p>
+
+  <p><strong>3. Account.</strong> Accedi con un provider esterno (Google, GitHub, Discord o Yahoo) o con le altre opzioni mostrate nell'app. Sei responsabile del tuo account: non cederlo e avvisaci se qualcun altro lo usa. &Egrave; consentito un solo account per persona.</p>
+
+  <p><strong>4. I tuoi contenuti.</strong> Post, bio, nome, avatar e banner restano tuoi. Pubblicandoli ci autorizzi a mostrarli nell'app alla community, finch&eacute; non li elimini. Sei responsabile di ci&ograve; che pubblichi: devi avere il diritto di usare testi e immagini e non violare i diritti di altri.</p>
+
+  <p><strong>5. Uso consentito.</strong> Valgono le regole del <a href="#regolamento">Regolamento della community</a>. In particolare &egrave; vietato violare la legge, molestare, pubblicare contenuti offensivi o per adulti, diffondere dati altrui, entrare in account o dati non tuoi e aggirare la sicurezza dell'app.</p>
+
+  <p><strong>6. Messaggi privati.</strong> C22x Mail (messaggi privati) &egrave; stato rimosso dall'app e non &egrave; pi&ugrave; disponibile. Per parlare con gli altri utenti usa i post della community o il Discord ufficiale. I messaggi privati inviati in passato non sono pi&ugrave; accessibili dall'app.</p>
+
+  <p><strong>7. Server Minecraft.</strong> Il server C22x Craft &egrave; ospitato su un servizio di terzi (Aternos) e pu&ograve; essere spento, lento o non disponibile. Non garantiamo orari o continuit&agrave;. C22x Craft Hub e C22x Craft non sono prodotti ufficiali di Minecraft e non sono affiliati a Mojang o Microsoft.</p>
+
+  <p><strong>8. Sospensione e chiusura.</strong> Possiamo rimuovere contenuti o sospendere un account che violi queste regole, anche senza preavviso nei casi gravi. Puoi chiedere la cancellazione del tuo account in qualsiasi momento (vedi <a href="#segnalazioni">Segnalazioni e cancellazione account</a>).</p>
+
+  <p><strong>9. Nessuna garanzia.</strong> Il servizio &egrave; gratuito e offerto &laquo;cos&igrave; com'&egrave;&raquo;, senza garanzia di funzionamento continuo o di assenza di errori. Nei limiti consentiti dalla legge, non rispondiamo di interruzioni, perdita di dati o messaggi, n&eacute; dei contenuti pubblicati dagli utenti. Restano salvi i diritti che la legge non permette di escludere.</p>
+
+  <p><strong>10. Modifiche.</strong> Possiamo aggiornare questi termini: la data in alto indica l'ultima versione. Le modifiche importanti saranno comunicate nell'app. Se continui a usarla dopo l'avviso, accetti i nuovi termini.</p>
+
+  <p><strong>11. Legge applicabile.</strong> Si applica la legge italiana. Se sei un consumatore, restano validi i diritti e il foro previsti dalla legge a tua tutela.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="privacy">
+  <p class="breadcrumb">Docs &rsaquo; <b>Privacy policy</b></p>
+  <h2>Privacy policy <a class="anchor" href="#privacy" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">Trattiamo i tuoi dati solo per far funzionare C22x Craft Hub, non li vendiamo e puoi chiederne la cancellazione in ogni momento.</p>
+
+  <p><strong>1. Titolare del trattamento.</strong> Castell22x (gestore del progetto amatoriale C22x Craft Hub). Per qualsiasi richiesta sulla privacy scrivi a <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a>.</p>
+
+  <p><strong>2. Quali dati trattiamo.</strong></p>
+  <ul>
+    <li>Account: identificativo, nome visualizzato, email e foto profilo che ci invia il provider di accesso (Google, GitHub, Discord o Yahoo).</li>
+    <li>Profilo: nome utente (@tag), link ad avatar e banner, bio e la tua scelta se mostrare l'email alla community.</li>
+    <li>Contenuti: i tuoi post.</li>
+    <li>Et&agrave;: la dichiarazione di avere almeno 14 anni. Conserviamo solo questa conferma, non la data di nascita.</li>
+    <li>Dati tecnici: indirizzo IP e log di accesso, trattati dai fornitori per far funzionare e proteggere il servizio.</li>
+    <li>Dati sul tuo dispositivo: sessione e audio, salvati nel browser solo se accetti dal banner.</li>
+  </ul>
+
+  <p><strong>3. Perch&eacute; li trattiamo.</strong></p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Finalit&agrave;</th><th>Dati</th><th>Base giuridica</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Creare l'account, mostrare profilo e post</td><td>Account, profilo, contenuti</td><td>Esecuzione del servizio richiesto (art. 6.1.b GDPR)</td></tr>
+                <tr><td>Sicurezza, moderazione, prevenzione abusi</td><td>Log, contenuti, segnalazioni</td><td>Legittimo interesse (art. 6.1.f)</td></tr>
+        <tr><td>Rispetto dell'et&agrave; minima</td><td>Dichiarazione d'et&agrave;</td><td>Legittimo interesse a tutelare i minori (art. 6.1.f)</td></tr>
+        <tr><td>Salvare sessione e audio nel browser</td><td>Dati locali</td><td>Consenso dato dal banner (art. 6.1.a)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>4. Chi riceve i dati.</strong> Usiamo fornitori che trattano i dati per nostro conto: Google Firebase (accesso e database), Cloudflare (hosting del sito) e il provider di accesso che scegli tu. Alcuni possono trattare dati fuori dallo Spazio Economico Europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard). Profilo e post sono visibili agli altri utenti dell'app.</p>
+
+  <p><strong>5. Per quanto tempo.</strong> Finch&eacute; il tuo account esiste. Se lo cancelli, eliminiamo i tuoi dati entro 30 giorni, salvo ci&ograve; che dobbiamo conservare per obbligo di legge o per difendere un diritto.</p>
+
+  <p><strong>6. I tuoi diritti.</strong> Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilit&agrave; dei dati e opporti al trattamento. Puoi anche revocare in ogni momento il consenso dato. Scrivi a <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a>: rispondiamo entro un mese. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener" target="_blank">garanteprivacy.it</a>).</p>
+
+  <p><strong>7. Minori.</strong> L'app &egrave; vietata sotto i 14 anni. Se scopriamo che un account appartiene a un minore di 14 anni, lo chiudiamo e cancelliamo i suoi dati. Un genitore pu&ograve; segnalarcelo scrivendo allo stesso indirizzo.</p>
+
+  <p><strong>8. Sicurezza.</strong> L'accesso ai dati &egrave; limitato da regole di sicurezza su Firebase e la connessione al sito &egrave; cifrata (HTTPS). Non inviare dati sensibili nei post o nelle comunicazioni pubbliche.</p>
+
+  <p><strong>9. Modifiche.</strong> Se cambiamo questa informativa aggiorniamo la data in alto e, per le modifiche importanti, avvisiamo nell'app.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="regolamento">
+  <p class="breadcrumb">Docs &rsaquo; <b>Regolamento della community</b></p>
+  <h2>Regolamento della community <a class="anchor" href="#regolamento" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">C22x Craft &egrave; una community tra amici: qui si gioca e si sta bene insieme, nel rispetto di tutti. Il regolamento vale su C22x Craft Hub, sul server Minecraft e sul Discord ufficiale.</p>
+
+  <p><strong>1. Rispetto.</strong> Tratta gli altri come vorresti essere trattato. Sono vietati insulti, minacce, molestie, bullismo, discriminazioni e linguaggio d'odio, anche per scherzo.</p>
+
+  <p><strong>2. Contenuti vietati.</strong> Non pubblicare in post, bio, nomi, avatar, banner o messaggi:</p>
+  <ul>
+    <li>contenuti sessuali, violenti o disturbanti</li>
+    <li>spam, pubblicit&agrave; non autorizzata e catene</li>
+    <li>link a siti pericolosi, truffe o malware</li>
+    <li>materiale protetto da diritto d'autore che non hai il diritto di usare</li>
+    <li>dati personali di altre persone (nome reale, indirizzo, scuola, telefono, foto) senza il loro permesso</li>
+  </ul>
+
+  <p><strong>3. Identit&agrave;.</strong> Non fingerti un'altra persona e non spacciarti per lo staff. Il ruolo STAFF &egrave; assegnato solo dal titolare.</p>
+
+  <p><strong>4. Sicurezza online.</strong></p>
+  <ul>
+    <li>Non condividere mai la tua password con nessuno, nemmeno con lo staff: non te la chiederemo mai.</li>
+    <li>Non dare a sconosciuti nome completo, indirizzo, scuola o altre informazioni personali.</li>
+    <li>Non cliccare link o scaricare file da chi non conosci.</li>
+    <li>Se qualcuno ti chiede foto, incontri di persona o di tenere segreta la vostra conversazione, smetti di rispondere e segnalalo subito.</li>
+  </ul>
+
+  <p><strong>5. Server Minecraft.</strong> Sono vietati cheat, hack, exploit, griefing (distruggere o rubare le costruzioni altrui) e qualsiasi modifica non autorizzata al server.</p>
+
+  <p><strong>6. Credenziali di accensione.</strong> Le credenziali pubblicate sul Discord ufficiale servono solo ad accendere il server. &Egrave; vietato cambiarne la password o le impostazioni, eliminare il mondo o condividerle fuori dal Discord.</p>
+
+  <p><strong>7. Sanzioni.</strong> Lo staff pu&ograve; applicare, secondo la gravit&agrave;: avvertimento, rimozione dei contenuti, sospensione temporanea, blocco permanente dell'account. Nei casi gravi il blocco &egrave; immediato e, se necessario, i fatti vengono segnalati alle autorit&agrave;.</p>
+
+  <p><strong>8. Segnalazioni.</strong> Se vedi qualcosa che viola queste regole, segnalalo come spiegato in <a href="#segnalazioni">Segnalazioni e cancellazione account</a>.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="segnalazioni">
+  <p class="breadcrumb">Docs &rsaquo; <b>Segnalazioni e cancellazione account</b></p>
+  <h2>Segnalazioni e cancellazione account <a class="anchor" href="#segnalazioni" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">Per segnalare un problema o chiedere la cancellazione del tuo account scrivi a <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a>: rispondiamo di norma entro 7 giorni e comunque entro un mese per le richieste sui dati.</p>
+
+  <p><strong>Come segnalare.</strong> Scrivi all'indirizzo di assistenza indicando chi (nome utente), cosa &egrave; successo, dove (post, messaggio, server) e, se puoi, uno screenshot. Per le situazioni gravi (minacce, adulti che contattano minori, truffe) scrivi &laquo;URGENTE&raquo; nell'oggetto. Non &egrave; necessario che tu sia la persona coinvolta: puoi segnalare anche per conto di un amico.</p>
+
+  <p><strong>Cosa succede dopo.</strong> Lo staff controlla la segnalazione, pu&ograve; rimuovere i contenuti o sospendere l'account e ti risponde con l'esito. Le segnalazioni sono trattate in modo riservato: non riveliamo a chi hai segnalato la tua identit&agrave;, salvo obblighi di legge.</p>
+
+  <p><strong>Come cancellare l'account.</strong></p>
+  <ol>
+    <li>Scrivi a <a href="mailto:c22x.labs@proton.me?subject=Cancellazione%20account">c22x.labs@proton.me</a> dall'indirizzo email collegato al tuo account, con oggetto &laquo;Cancellazione account&raquo;.</li>
+    <li>Verifichiamo che la richiesta venga da te.</li>
+    <li>Cancelliamo profilo, post e messaggi entro 30 giorni e ti confermiamo la cancellazione.</li>
+  </ol>
+
+  <p><strong>Genitori.</strong> Se tuo figlio ha meno di 14 anni e ha creato un account, scrivi allo stesso indirizzo: lo chiudiamo e cancelliamo i suoi dati.</p>
+
+  <p><strong>Altre richieste sui dati.</strong> Per accesso, rettifica o portabilit&agrave; dei tuoi dati scrivi allo stesso indirizzo (vedi la <a href="#privacy">Privacy policy</a>).</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+
+<section id="panoramica">
+  <p class="breadcrumb">Docs &rsaquo; <b>Panoramica</b></p>
+  <h2>Panoramica <a class="anchor" href="#panoramica" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">C22x Craft Hub &egrave; l'app web della community del server Minecraft C22x Craft: profili, post, server e opzioni, in un unico posto, solo in tema scuro.</p>
+  <div class="cards">
+    <a class="card" href="#guida"><b>🎮 Per i giocatori</b><span>Profilo, post, IP del server, Hub e C22x Wear.</span></a>
+    <a class="card" href="#regolamento"><b>🛡️ Per lo staff</b><span>Regolamento, sanzioni e come gestire le segnalazioni.</span></a>
+    <a class="card" href="#stack"><b>🧑‍💻 Per chi sviluppa</b><span>Stack tecnico, flusso dei dati e struttura dell'app.</span></a>
+    <a class="card" href="#privacy"><b>👨‍👩‍👧 Per i genitori</b><span>Et&agrave; minima, dati trattati e come chiedere la cancellazione.</span></a>
+  </div>
+  <p><strong>Requisiti:</strong> un browser aggiornato, connessione internet, almeno 14 anni e un account Google, GitHub, Discord o Yahoo. Non serve installare niente: &egrave; un'app web.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="stack">
+  <p class="breadcrumb">Docs &rsaquo; <b>Stack tecnico</b></p>
+  <h2>Stack tecnico e architettura <a class="anchor" href="#stack" aria-label="Link a questa sezione">#</a></h2>
+  <p class="lead">Come &egrave; fatta l'app, in parole semplici.</p>
+  <div class="tablewrap"><table><thead><tr><th>Parte</th><th>Tecnologia</th><th>Cosa fa</th></tr></thead><tbody>
+    <tr><td>Hosting</td><td>Cloudflare Workers</td><td>Pubblica l'app all'indirizzo c22x-craft-hub.castell22x.workers.dev</td></tr>
+    <tr><td>Account e database</td><td>Google Firebase</td><td>Accesso, profili e post</td></tr>
+    <tr><td>Accesso</td><td>Google, GitHub, Discord, Yahoo</td><td>Entri con un provider esterno, senza password nuova per l'app</td></tr>
+    <tr><td>Server Minecraft</td><td>Aternos</td><td>Ospita il server C22x Craft, IP zetacraft-ita.aternos.me</td></tr>
+    <tr><td>Immagini profilo</td><td>Link URL (es. imgbb)</td><td>L'app mostra il link che incolli, non carica file</td></tr>
+    <tr><td>Generatore password</td><td>C22x Pass Gen</td><td>Strumento nel Hub per generare password sicure</td></tr>
+  </tbody></table></div>
+  <p><strong>Flusso di un post:</strong> scrivi il post &rarr; l'app controlla le parole vietate &rarr; il post viene salvato su Firebase &rarr; tutti lo vedono nella Community.</p>
+  <p><strong>Flusso di un'immagine profilo:</strong> carichi l'immagine su imgbb &rarr; copi il link diretto <code>https://i.ibb.co/...</code> &rarr; lo incolli nel profilo &rarr; l'app mostra quell'immagine.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="faq">
+  <p class="breadcrumb">Docs &rsaquo; <b>FAQ</b></p>
+  <h2>Domande frequenti <a class="anchor" href="#faq">#</a></h2>
+  <details><summary>Qual &egrave; l'IP del server Minecraft?</summary><p><code>zetacraft-ita.aternos.me</code>. Lo trovi anche nella scheda Server, col bottone per copiarlo.</p></details>
+  <details><summary>Ci sono messaggi privati?</summary><p>No. C22x Mail &egrave; stato rimosso. Usa i post della community, il Discord ufficiale o l'email di assistenza.</p></details>
+  <details><summary>Come metto la foto profilo?</summary><p>Carica l'immagine su imgbb, copia il link diretto <code>https://i.ibb.co/...</code> e incollalo in Impostazioni Profilo.</p></details>
+  <details><summary>Posso mettere il tema chiaro?</summary><p>No, l'app &egrave; solo in tema scuro.</p></details>
+  <details><summary>Ho dimenticato la password, cosa faccio?</summary><p>La password &egrave; quella del tuo provider (Google, GitHub, Discord o Yahoo): usa il suo link &laquo;Password dimenticata&raquo;. Lo staff non pu&ograve; vederla n&eacute; reimpostarla.</p></details>
+  <details><summary>Come cancello l'account?</summary><p>Scrivi a <a href="mailto:c22x.labs@proton.me?subject=Cancellazione%20account">c22x.labs@proton.me</a> con oggetto &laquo;Cancellazione account&raquo;. Cancelliamo tutto entro 30 giorni.</p></details>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="problemi">
+  <p class="breadcrumb">Docs &rsaquo; <b>Risoluzione problemi</b></p>
+  <h2>Risoluzione problemi <a class="anchor" href="#problemi">#</a></h2>
+  <div class="tablewrap"><table><thead><tr><th>Problema</th><th>Prova cos&igrave;</th></tr></thead><tbody>
+    <tr><td>L'app resta bianca o non carica</td><td>Ricarica la pagina, prova un altro browser aggiornato, controlla la connessione.</td></tr>
+    <tr><td>Non riesco ad accedere</td><td>Accedi prima sul sito del provider, poi riprova nell'app. Controlla che l'account abbia almeno 14 anni.</td></tr>
+    <tr><td>L'avatar o il banner non si vedono</td><td>Il link deve iniziare con <code>https://i.ibb.co/</code> e finire con .png/.jpg/.webp. Aprendo il link nel browser si deve vedere solo l'immagine.</td></tr>
+    <tr><td>Il server Minecraft non risponde</td><td>Il server &egrave; su Aternos e pu&ograve; essere spento: accendilo con le credenziali nel Discord ufficiale e riprova dopo qualche minuto.</td></tr>
+    <tr><td>Il post non si pubblica</td><td>Pu&ograve; contenere una parola vietata o un link non consentito: riscrivilo senza quella parola/link.</td></tr>
+  </tbody></table></div>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="glossario">
+  <p class="breadcrumb">Docs &rsaquo; <b>Glossario</b></p>
+  <h2>Glossario <a class="anchor" href="#glossario">#</a></h2>
+  <p><strong>@tag</strong> &mdash; il tuo nome utente pubblico, con la @ davanti.</p>
+  <p><strong>Link diretto</strong> &mdash; il link che punta direttamente all'immagine (<code>https://i.ibb.co/...</code>), non alla pagina che la contiene.</p>
+  <p><strong>Provider</strong> &mdash; il servizio con cui accedi: Google, GitHub, Discord o Yahoo.</p>
+  <p><strong>2FA / Verifica in due passaggi</strong> &mdash; oltre alla password ti chiede un codice: anche se qualcuno scopre la password, non entra.</p>
+  <p><strong>GDPR</strong> &mdash; la legge europea sulla protezione dei dati personali.</p>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+<section id="contatti">
+  <p class="breadcrumb">Docs &rsaquo; <b>Contatti</b></p>
+  <h2>Contatti <a class="anchor" href="#contatti">#</a></h2>
+  <p class="lead">Un solo indirizzo per tutto: assistenza, segnalazioni, privacy e cancellazione account.</p>
+  <p><strong>Email:</strong> <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a></p>
+  <p><strong>Tempi:</strong> di norma entro 7 giorni; per le richieste sui dati entro un mese.</p>
+  <div class="callout warn"><strong>URGENTE</strong> Per minacce, adulti che contattano minori o truffe, scrivi URGENTE nell'oggetto dell'email.</div>
+  <div class="prevnext"><a href="#glossario"><small>&larr; Precedente</small>Glossario</a><a href="#top"><small>Torna su</small>Indice &uarr;</a></div>
+  <p><a class="totop" href="#top">&uarr; Torna all'indice</a></p>
+</section>
+
+</main>
+</div>
+</div>
+<footer>
+  C22x Craft Hub &middot; <a href="mailto:c22x.labs@proton.me">c22x.labs@proton.me</a><br>
+  Non &egrave; un prodotto ufficiale di Minecraft e non &egrave; affiliato a Mojang o Microsoft.
+</footer>
+</div>
+<button id="backTop" aria-label="Torna su" title="Torna su">&uarr;</button>
+<script>
+(function(){
+  var btn=document.getElementById('backTop');
+  var search=document.getElementById('docSearch');
+  var sections=[].map.call(document.querySelectorAll('main section[id]'),function(s){return s;});
+  var sideLinks=[].map.call(document.querySelectorAll('.toc a'),function(a){return a;});
+  function onScroll(){
+    btn.style.display = window.scrollY>600 ? 'block' : 'none';
+    var cur=null;
+    for(var i=0;i<sections.length;i++){ if(sections[i].getBoundingClientRect().top<=140) cur=sections[i].id; }
+    sideLinks.forEach(function(a){ a.classList.toggle('active', cur && a.getAttribute('href')==='#'+cur); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+  var noResults=document.getElementById('noResults');
+  var noResultsQuery=document.getElementById('noResultsQuery');
+  var searchTimer=null;
+  function applySearch(){
+    var q=search.value.trim().toLowerCase();
+    var visible=0;
+    sections.forEach(function(s){
+      var show=!q || s.textContent.toLowerCase().indexOf(q)>-1;
+      s.style.display=show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(noResults){
+      var showNoResults=!!q && visible===0;
+      noResults.style.display=showNoResults ? 'block' : 'none';
+      if(showNoResults) noResultsQuery.textContent='“'+search.value.trim()+'”';
+    }
+  }
+  if(search){
+    // Debounce: non saltare mentre si scrive; aggiorna solo dopo 200ms di pausa
+    search.addEventListener('input', function(){ clearTimeout(searchTimer); searchTimer=setTimeout(applySearch, 200); });
+    // Invio: vai al primo risultato. Esc: pulisci e mostra tutto.
+    search.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){ e.preventDefault(); applySearch(); var first=null; for(var i=0;i<sections.length;i++){ if(sections[i].style.display!=='none'){ first=sections[i]; break; } } if(first) first.scrollIntoView({behavior:'smooth', block:'start'}); }
+      if(e.key==='Escape'){ search.value=''; applySearch(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
