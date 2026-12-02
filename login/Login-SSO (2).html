@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accedi — C22x Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#0b1220;font-family:'Poppins',Arial,sans-serif;color:#fff;min-height:100vh}
+.top{max-width:520px;margin:0 auto;padding:28px 20px 0;text-align:center}
+.top .small{font-size:11px;letter-spacing:2px;color:#60a5fa;font-weight:700}
+.top h1{font-size:32px;margin:6px 0 0} .top p{color:#94a3b8;font-size:14px;margin:8px 0 0}
+.card{max-width:520px;margin:20px auto;background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px}
+.card h2{font-size:20px;margin:0 0 4px} .card .sub{color:#94a3b8;font-size:13px;margin:0 0 18px}
+label{font-size:13px;font-weight:600;display:block;margin:14px 0 6px} input{width:100%;background:#0b1220;border:1px solid #374151;color:#fff;padding:13px;border-radius:10px;font-family:inherit}
+input::placeholder{color:#6b7280}
+.btn{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:700;font-size:16px;margin-top:20px;cursor:pointer}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#cbd5e1;margin-top:14px} .check input{width:auto;margin-top:2px} .check a{color:#60a5fa}
+.captcha{margin-top:16px;background:#fff;color:#111;border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.captcha .box{width:22px;height:22px;border:2px solid #9ca3af;border-radius:4px} .captcha .right{margin-left:auto;text-align:center;font-size:10px;color:#6b7280}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:#6b7280;font-size:12px} .divider:before,.divider:after{content:"";flex:1;height:1px;background:#374151}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px} .sbtn{padding:12px;border-radius:999px;border:0;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.s-google{background:#fff;color:#111} .s-github{background:#1f2937;color:#fff;border:1px solid #374151} .s-yahoo{background:#6001d2;color:#fff} .s-discord{background:#5865f2;color:#fff}
+.foot{text-align:center;font-size:13px;color:#94a3b8;margin:16px 0} .foot a{color:#60a5fa;font-weight:700;text-decoration:none}
+.footer{max-width:520px;margin:0 auto;padding:10px 20px 30px;text-align:center;color:#64748b;font-size:12px}
+
+
+.gsi-material-button{background:#fff;border:1px solid #747775;border-radius:20px;color:#1f1f1f;cursor:pointer;font-family:Roboto,Arial,sans-serif;font-size:14px;height:40px;padding:0 12px;width:100%}
+.gsi-material-button-content-wrapper{display:flex;align-items:center;justify-content:center;height:100%}
+.gsi-material-button-icon{height:20px;width:20px;margin-right:12px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.social-btn-logo{width:20px;height:20px;object-fit:contain}
+.liquid-btn{border-radius:10px;color:#fff;padding:10px}
+
+</style><!-- FIREBASE COMPAT - IDENTICO AL TUO index.html -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head><body>
+<div class="top"><!-- POSTO LOGO C22X LABS --><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/loghi/C22x-Labs-stile-a-quadrato-scuro.png" alt="C22x Labs" style="width:88px;height:88px;border-radius:18px;display:block;margin:0 auto 12px;border:3px solid rgba(255,255,255,.15)"><div class="small">C22X LABS — LOGIN UNICO</div><h1>C22x Labs</h1><p>Un unico login per tutti i servizi C22x Labs.<br>Accedi e verrai rimandato sul servizio che stavi usando.</p></div>
+<div class="card"><h2>Accedi</h2><p class="sub">Bentornato! Accedi per continuare.</p>
+<label>Email</label><input id="email" type="email" placeholder="Inserisci la tua email">
+<label>Password</label><input id="password" type="password" placeholder="Inserisci la tua password">
+<div class="check"><input type="checkbox" id="age" checked><span>Ho almeno 14 anni e accetto i <a href="#">Termini</a> e la <a href="#">Privacy Policy</a></span></div>
+<div class="captcha-wrapper">
+                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAFkIDA2Y9kPf2u5S" data-theme="dark"></div>
+                        </div>
+<button class="btn" id="auth-submit-btn">Accedi →</button>
+<div class="divider"><span>Oppure accedi con</span></div>
+<!-- ============ PULSANTI UFFICIALI ============ -->
+<!-- PREDISPOSIZIONE LOGHI - CDN -->
+<!-- LOGO C22X LABS: https://cdn-c22x-labs.nxtdev.xyz/progetti/loghi/C22x-Labs-stile-a-quadrato-scuro.png -->
+<!-- LOGO CRAFT HUB: https://cdn-c22x-labs.nxtdev.xyz/progetti/loghi/C22x-Craft-Hub-quadrato-scuro.png -->
+<!-- LOGO GOOGLE: SVG inline ufficiale (GSI) - non è un file, è nel bottone -->
+<!-- LOGO GITHUB: https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/GitHub_Invertocat_White.png -->
+<!-- LOGO YAHOO: https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/Round Primary (dark).png -->
+<!-- LOGO DISCORD: https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/Discord-Symbol-White.png -->
+<div style="display:flex;flex-direction:column;gap:6px">
+  <button type="button" id="toggle-social-menu-btn" class="liquid-btn" style="background:rgba(0,212,255,.15);border:1px solid rgba(0,212,255,.4);font-size:10px;padding:10px;font-weight:bold;display:flex;justify-content:center;align-items:center;gap:6px"><span>🌐 ACCEDI CON I SOCIAL</span><span id="social-arrow-icon">▼</span></button>
+  <div id="social-buttons-container" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+    <button class="gsi-material-button" id="login-google-btn" type="button"><div class="gsi-material-button-state"></div><div class="gsi-material-button-content-wrapper"><div class="gsi-material-button-icon"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.1C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.1C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="gsi-material-button-contents">Sign in with Google</span></div></button>
+    <button type="button" id="login-github-btn" class="liquid-btn social-btn" style="background:#24292e"><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/GitHub_Invertocat_White.png" alt="GitHub" class="social-btn-logo" onerror="this.style.display='none'"><span>ACCEDI CON GITHUB</span></button>
+    <button type="button" id="login-yahoo-btn" aria-label="Accedi con Yahoo" class="social-btn" style="background:#7E1FFF;padding:9px 12px;min-height:42px"><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/Round Primary (dark).png" alt="Sign in with Yahoo" style="width:auto;height:24px;max-height:24px;display:block;border:none;border-radius:0;margin:0" onerror="this.style.display='none'"><span>ACCEDI CON YAHOO</span></button>
+    <button type="button" id="login-discord-btn" class="liquid-btn social-btn" style="background:#5865F2"><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/socials/Discord-Symbol-White.png" alt="Discord" class="social-btn-logo" onerror="this.style.display='none'"><span>ACCEDI CON DISCORD</span></button>
+  </div>
+</div>
+
+<p id="msg" style="color:#f87171;font-size:13px;text-align:center"></p>
+</div>
+<div class="foot">Non hai un account? <a href="/register">Registrati</a></div>
+<div class="footer">© 2026 C22x Craft Hub — Team C22x Labs — By Castell22x<br>Contattaci: c22x.labs@proton.me</div>
+
+<script>
+/* COPIATO DA app-logic.js - IDENTICO */
+const firebaseConfig = { apiKey: "METTI_API_KEY", authDomain: "zetacraft-hub-app.firebaseapp.com", projectId: "zetacraft-hub-app", appId: "METTI_APP_ID" };
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const DISCORD_CLIENT_ID = "1542912801004068866";
+const REDIRECT_URI = "https://c22x-labs.nxtdev.xyz/login";
+const NEXT = new URLSearchParams(location.search).get("next") || "https://c22x-craft-hub.castell22x.workers.dev";
+function consentGiven(){ const c=document.getElementById("age"); return c ? c.checked : true; }
+function handleSocialLogin(provider, name){
+  if(!consentGiven()){ alert("⚠️ Devi dichiarare di avere almeno 14 anni e accettare i Termini e la Privacy Policy!"); return; }
+  auth.signInWithPopup(provider).then(async (res)=>{ await goToService(res.user); }).catch(e=>{ document.getElementById("msg").textContent="Errore "+name+": "+e.message; if(typeof turnstile!=="undefined"){try{turnstile.reset()}catch(e){}} });
+}
+async function goToService(user){
+  // Chiama Worker Auth per custom token - Soluzione 2 SSO
+  const r = await fetch("https://c22x-auth-worker.tuonome.workers.dev", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({uid:user.uid})});
+  const d = await r.json();
+  location.href = NEXT + "?token=" + d.token;
+}
+async function handleAuthSubmit(){
+  if(!consentGiven()){ alert("⚠️ Devi dichiarare di avere almeno 14 anni e accettare i Termini e la Privacy Policy!"); return; }
+  const email=document.getElementById("email").value, pass=document.getElementById("password").value;
+  try{ const cred=await auth.signInWithEmailAndPassword(email, pass); await goToService(cred.user); }
+  catch(e){ alert("Errore: "+e.message); if(typeof turnstile!=="undefined"){try{turnstile.reset()}catch(e){}} }
+}
+// Collegamenti IDENTICI ad app-logic.js
+document.getElementById("auth-submit-btn")?.addEventListener("click", handleAuthSubmit);
+const googleBtn=document.getElementById("login-google-btn"); if(googleBtn) googleBtn.addEventListener("click", ()=>handleSocialLogin(new firebase.auth.GoogleAuthProvider(), "Google"));
+const githubBtn=document.getElementById("login-github-btn"); if(githubBtn) githubBtn.addEventListener("click", ()=>handleSocialLogin(new firebase.auth.GithubAuthProvider(), "GitHub"));
+const yahooBtn=document.getElementById("login-yahoo-btn"); if(yahooBtn) yahooBtn.addEventListener("click", ()=>{ const p=new firebase.auth.OAuthProvider("yahoo.com"); handleSocialLogin(p, "Yahoo"); });
+const discordBtn=document.getElementById("login-discord-btn"); if(discordBtn) discordBtn.addEventListener("click", ()=>{
+  if(!consentGiven()){ alert("⚠️ Devi accettare i Termini e la Privacy Policy per continuare!"); return; }
+  const url=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify%20email`;
+  location.href=url;
+});
+// Toggle menu social - IDENTICO ad app-logic.js
+const toggleBtn=document.getElementById("toggle-social-menu-btn"); const cont=document.getElementById("social-buttons-container");
+if(toggleBtn && cont){ toggleBtn.addEventListener("click", ()=>{ cont.style.display=(cont.style.display==="none"||cont.style.display==="")?"flex":"none"; }); }
+</script>
+</body></html>
