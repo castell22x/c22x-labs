@@ -39,7 +39,7 @@ input::placeholder{color:#6b7280}
 <div class="card"><h2>Accedi</h2><p class="sub">Bentornato! Accedi per continuare.</p>
 <label>Email</label><input id="email" type="email" placeholder="Inserisci la tua email">
 <label>Password</label><input id="password" type="password" placeholder="Inserisci la tua password">
-<div class="check"><input type="checkbox" id="age" checked><span>Ho almeno 14 anni e accetto i <a href="#">Termini</a> e la <a href="#">Privacy Policy</a></span></div>
+<div class="check"><input type="checkbox" id="age" checked><span>Ho almeno 14 anni e accetto i <a href="/docs/index.html#termini" target="_blank">Termini</a> e la <a href="/docs/index.html#privacy" target="_blank">Privacy Policy</a></span></div>
 <div class="captcha-wrapper">
                             <div class="cf-turnstile" data-sitekey="0x4AAAAAAFkIDA2Y9kPf2u5S" data-theme="dark"></div>
                         </div>
@@ -70,7 +70,14 @@ input::placeholder{color:#6b7280}
 
 <script>
 /* COPIATO DA app-logic.js - IDENTICO */
-const firebaseConfig = { apiKey: "METTI_API_KEY", authDomain: "zetacraft-hub-app.firebaseapp.com", projectId: "zetacraft-hub-app", appId: "METTI_APP_ID" };
+const firebaseConfig = {
+  apiKey: "AIzaSyDoKoRYGIT9ZQ5tMBwDueb5G4zXpDX2bmc",
+  authDomain: "zetacraft-hub-app.firebaseapp.com",
+  projectId: "zetacraft-hub-app",
+  storageBucket: "zetacraft-hub-app.firebasestorage.app",
+  messagingSenderId: "936104735638",
+  appId: "1:936104735638:web:3ee3080c96b14f03d523b7",
+};
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
@@ -84,7 +91,7 @@ function handleSocialLogin(provider, name){
 }
 async function goToService(user){
   // Chiama Worker Auth per custom token - Soluzione 2 SSO
-  const r = await fetch("https://c22x-auth-worker.tuonome.workers.dev", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({uid:user.uid})});
+  const r = await fetch("https://c22x-labs-backend.castell22x.workers.dev/auth/token", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({uid:user.uid})});
   const d = await r.json();
   location.href = NEXT + "?token=" + d.token;
 }
