@@ -30,10 +30,22 @@ input::placeholder{color:#6b7280}
 .liquid-btn{border-radius:10px;color:#fff;padding:10px}
 
 </style><!-- FIREBASE COMPAT - IDENTICO AL TUO index.html -->
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js">
+// Conserva ?next= quando passi da Login a Register e viceversa
+(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js">
+// Conserva ?next= quando passi da Login a Register e viceversa
+(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js">
+// Conserva ?next= quando passi da Login a Register e viceversa
+(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+// Conserva ?next= quando passi da Login a Register e viceversa
+(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
+</script>
 </head><body>
 <div class="top"><!-- POSTO LOGO C22X LABS --><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/loghi/C22x-Labs-stile-a-quadrato-scuro.png" alt="C22x Labs" style="width:88px;height:88px;border-radius:18px;display:block;margin:0 auto 12px;border:3px solid rgba(255,255,255,.15)"><div class="small">C22X LABS — LOGIN UNICO</div><h1>C22x Labs</h1><p>Un unico login per tutti i servizi C22x Labs.<br>Accedi e verrai rimandato sul servizio che stavi usando.</p></div>
 <div class="card"><h2>Accedi</h2><p class="sub">Bentornato! Accedi per continuare.</p>
@@ -65,7 +77,7 @@ input::placeholder{color:#6b7280}
 
 <p id="msg" style="color:#f87171;font-size:13px;text-align:center"></p>
 </div>
-<div class="foot">Non hai un account? <a href="/register">Registrati</a></div>
+<div class="foot">Non hai un account? <a href="#" id="go-register">Registrati</a></div>
 <div class="footer">© 2026 C22x Craft Hub — Team C22x Labs — By Castell22x<br>Contattaci: c22x.labs@proton.me</div>
 
 <script>
@@ -78,14 +90,29 @@ const firebaseConfig = {
   messagingSenderId: "936104735638",
   appId: "1:936104735638:web:3ee3080c96b14f03d523b7",
 };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+// FIX: se Firebase CDN è bloccato, non deve rompere tutti i bottoni
+let auth = null, db = null;
+try{
+  if(typeof firebase !== 'undefined'){
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  } else {
+    console.warn("Firebase CDN non caricato - bottoni social/email disattivati, ma navigazione resta attiva");
+    var _m = document.getElementById("msg");
+    if(_m) _m.textContent = "⚠️ Firebase non si è caricato (adblock/rete?). Ricarica la pagina disattivando l'adblock per gstatic.com";
+  }
+} catch(e){
+  console.warn("Firebase init fallito:", e);
+  var _m2 = document.getElementById("msg");
+  if(_m2) _m2.textContent = "⚠️ Errore Firebase: " + e.message;
+}
 const DISCORD_CLIENT_ID = "1542912801004068866";
 const REDIRECT_URI = "https://c22x-labs.nxtdev.xyz/login";
 const NEXT = new URLSearchParams(location.search).get("next") || "https://c22x-craft-hub.castell22x.workers.dev";
 function consentGiven(){ const c=document.getElementById("age"); return c ? c.checked : true; }
 function handleSocialLogin(provider, name){
+  if(!auth){ alert("⚠️ Firebase non si è caricato. Ricarica la pagina disattivando l'adblock per gstatic.com"); return; }
   if(!consentGiven()){ alert("⚠️ Devi dichiarare di avere almeno 14 anni e accettare i Termini e la Privacy Policy!"); return; }
   auth.signInWithPopup(provider).then(async (res)=>{ await goToService(res.user); }).catch(e=>{ document.getElementById("msg").textContent="Errore "+name+": "+e.message; if(typeof turnstile!=="undefined"){try{turnstile.reset()}catch(e){}} });
 }
@@ -97,10 +124,7 @@ async function goToService(user){
     const d = await r.json().catch(()=> ({}));
     if(!r.ok || !d.token){
       console.error("Worker /auth/token ha risposto senza token:", r.status, d);
-      alert("Errore login SSO: il Worker non ha restituito il token.
-" + (d.error || ("HTTP " + r.status)) + "
-
-Controlla i Secrets del Worker (FIREBASE_PRIVATE_KEY) e riprova. Non ti mando all'Hub senza token.");
+      alert("Errore login SSO: il Worker non ha restituito il token. " + (d.error || ("HTTP " + r.status)) + " Controlla i Secrets del Worker e riprova.");
       if(msgEl) msgEl.textContent = "Errore SSO: " + (d.error || ("HTTP " + r.status)) + " - Controlla FIREBASE_PRIVATE_KEY nei Secrets";
       return; // NON redirectare mai con token=undefined
     }
@@ -112,6 +136,7 @@ Controlla i Secrets del Worker (FIREBASE_PRIVATE_KEY) e riprova. Non ti mando al
   }
 }
 async function handleAuthSubmit(){
+  if(!auth){ alert("⚠️ Firebase non si è caricato (adblock per gstatic.com?). Ricarica la pagina."); return; }
   if(!consentGiven()){ alert("⚠️ Devi dichiarare di avere almeno 14 anni e accettare i Termini e la Privacy Policy!"); return; }
   const email=document.getElementById("email").value, pass=document.getElementById("password").value;
   try{ const cred=await auth.signInWithEmailAndPassword(email, pass); await goToService(cred.user); }
@@ -119,16 +144,20 @@ async function handleAuthSubmit(){
 }
 // Collegamenti IDENTICI ad app-logic.js
 document.getElementById("auth-submit-btn")?.addEventListener("click", handleAuthSubmit);
-const googleBtn=document.getElementById("login-google-btn"); if(googleBtn) googleBtn.addEventListener("click", ()=>handleSocialLogin(new firebase.auth.GoogleAuthProvider(), "Google"));
-const githubBtn=document.getElementById("login-github-btn"); if(githubBtn) githubBtn.addEventListener("click", ()=>handleSocialLogin(new firebase.auth.GithubAuthProvider(), "GitHub"));
-const yahooBtn=document.getElementById("login-yahoo-btn"); if(yahooBtn) yahooBtn.addEventListener("click", ()=>{ const p=new firebase.auth.OAuthProvider("yahoo.com"); handleSocialLogin(p, "Yahoo"); });
+const googleBtn=document.getElementById("login-google-btn"); if(googleBtn) googleBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } handleSocialLogin(new firebase.auth.GoogleAuthProvider(), "Google"); });
+const githubBtn=document.getElementById("login-github-btn"); if(githubBtn) githubBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } handleSocialLogin(new firebase.auth.GithubAuthProvider(), "GitHub"); });
+const yahooBtn=document.getElementById("login-yahoo-btn"); if(yahooBtn) yahooBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } const p=new firebase.auth.OAuthProvider("yahoo.com"); handleSocialLogin(p, "Yahoo"); });
 const discordBtn=document.getElementById("login-discord-btn"); if(discordBtn) discordBtn.addEventListener("click", ()=>{
+  if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; }
   if(!consentGiven()){ alert("⚠️ Devi accettare i Termini e la Privacy Policy per continuare!"); return; }
-  const url=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify%20email`;
-  location.href=url;
+  // FIX: Discord via Firebase popup, come Google/GitHub/Yahoo. Il vecchio redirect a discord.com/oauth2 non aveva nessuno scambio del ?code= e tornava su /login senza loggare.
+  handleSocialLogin(new firebase.auth.OAuthProvider("discord.com"), "Discord");
 });
 // Toggle menu social - IDENTICO ad app-logic.js
 const toggleBtn=document.getElementById("toggle-social-menu-btn"); const cont=document.getElementById("social-buttons-container");
-if(toggleBtn && cont){ toggleBtn.addEventListener("click", ()=>{ cont.style.display=(cont.style.display==="none"||cont.style.display==="")?"flex":"none"; }); }
+if(toggleBtn && cont){ toggleBtn.addEventListener("click", ()=>{ cont.style.display=(cont.style.display==="none")?"flex":"none"; }); }
+
+// Conserva ?next= quando passi da Login a Register e viceversa
+(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
 </script>
 </body></html>
