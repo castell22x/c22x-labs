@@ -30,22 +30,10 @@ input::placeholder{color:#6b7280}
 .liquid-btn{border-radius:10px;color:#fff;padding:10px}
 
 </style><!-- FIREBASE COMPAT - IDENTICO AL TUO index.html -->
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js">
-// Conserva ?next= quando passi da Login a Register e viceversa
-(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js">
-// Conserva ?next= quando passi da Login a Register e viceversa
-(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js">
-// Conserva ?next= quando passi da Login a Register e viceversa
-(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
-</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
-// Conserva ?next= quando passi da Login a Register e viceversa
-(function(){ var g=document.getElementById("go-register")||document.getElementById("go-login"); if(!g) return; g.addEventListener("click", function(e){ e.preventDefault(); var dest = g.id==="go-register" ? "/register" : "/login"; var n=new URLSearchParams(location.search).get("next"); location.href = n ? dest+"?next="+encodeURIComponent(n) : dest; }); })();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head><body>
 <div class="top"><!-- POSTO LOGO C22X LABS --><img src="https://cdn-c22x-labs.nxtdev.xyz/progetti/loghi/C22x-Labs-stile-a-quadrato-scuro.png" alt="C22x Labs" style="width:88px;height:88px;border-radius:18px;display:block;margin:0 auto 12px;border:3px solid rgba(255,255,255,.15)"><div class="small">C22X LABS — LOGIN UNICO</div><h1>C22x Labs</h1><p>Un unico login per tutti i servizi C22x Labs.<br>Accedi e verrai rimandato sul servizio che stavi usando.</p></div>
 <div class="card"><h2>Accedi</h2><p class="sub">Bentornato! Accedi per continuare.</p>
@@ -108,7 +96,7 @@ try{
   if(_m2) _m2.textContent = "⚠️ Errore Firebase: " + e.message;
 }
 const DISCORD_CLIENT_ID = "1542912801004068866";
-const REDIRECT_URI = "https://c22x-labs.nxtdev.xyz/login";
+const DISCORD_REDIRECT_URI = "https://c22x-labs.nxtdev.xyz/login"; // UNICO Redirect URI da mettere in Discord Developer Portal > OAuth2 > Redirects
 const NEXT = new URLSearchParams(location.search).get("next") || "https://c22x-craft-hub.castell22x.workers.dev";
 function consentGiven(){ const c=document.getElementById("age"); return c ? c.checked : true; }
 function handleSocialLogin(provider, name){
@@ -143,15 +131,41 @@ async function handleAuthSubmit(){
   catch(e){ alert("Errore: "+e.message); if(typeof turnstile!=="undefined"){try{turnstile.reset()}catch(e){}} }
 }
 // Collegamenti IDENTICI ad app-logic.js
+
+// ===== DISCORD CALLBACK: se torni da Discord con ?code=...&state=... =====
+(async function handleDiscordCallback(){
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code");
+  if(!code) return;
+  const msgEl = document.getElementById("msg");
+  try{
+    if(msgEl) msgEl.textContent = "Collego il tuo Discord...";
+    // state = NEXT in base64
+    let nextUrl = NEXT;
+    try{ const st = params.get("state"); if(st) nextUrl = decodeURIComponent(escape(atob(st))); }catch(e){}
+    const r = await fetch("https://c22x-labs-backend.castell22x.workers.dev/auth/discord/exchange", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({code, redirect_uri: DISCORD_REDIRECT_URI})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || !d.token){ if(msgEl) msgEl.textContent = "Errore Discord: " + (d.error || ("HTTP "+r.status)); alert("Errore Discord: " + (d.error || ("HTTP "+r.status))); return; }
+    // Logga in Firebase con il custom token del Worker, poi vai sul servizio
+    if(!auth){ alert("⚠️ Firebase non si è caricato. Ricarica la pagina."); return; }
+    await auth.signInWithCustomToken(d.token);
+    // Pulisci ?code= dall'URL e vai sul servizio con il token
+    const sep = nextUrl.includes("?") ? "&" : "?";
+    location.href = nextUrl + sep + "token=" + encodeURIComponent(d.token);
+  }catch(e){ if(msgEl) msgEl.textContent = "Errore Discord: " + e.message; alert("Errore Discord: " + e.message); }
+})();
+
 document.getElementById("auth-submit-btn")?.addEventListener("click", handleAuthSubmit);
 const googleBtn=document.getElementById("login-google-btn"); if(googleBtn) googleBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } handleSocialLogin(new firebase.auth.GoogleAuthProvider(), "Google"); });
 const githubBtn=document.getElementById("login-github-btn"); if(githubBtn) githubBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } handleSocialLogin(new firebase.auth.GithubAuthProvider(), "GitHub"); });
 const yahooBtn=document.getElementById("login-yahoo-btn"); if(yahooBtn) yahooBtn.addEventListener("click", ()=>{ if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; } const p=new firebase.auth.OAuthProvider("yahoo.com"); handleSocialLogin(p, "Yahoo"); });
 const discordBtn=document.getElementById("login-discord-btn"); if(discordBtn) discordBtn.addEventListener("click", ()=>{
-  if(typeof firebase==='undefined'||!auth){ alert("⚠️ Firebase non si è caricato. Ricarica disattivando l'adblock per gstatic.com"); return; }
   if(!consentGiven()){ alert("⚠️ Devi accettare i Termini e la Privacy Policy per continuare!"); return; }
-  // FIX: Discord via Firebase popup, come Google/GitHub/Yahoo. Il vecchio redirect a discord.com/oauth2 non aveva nessuno scambio del ?code= e tornava su /login senza loggare.
-  handleSocialLogin(new firebase.auth.OAuthProvider("discord.com"), "Discord");
+  // Discord NON è in Firebase Auth: OAuth2 vero -> Discord -> torna su /login?code=...&state=...
+  // state = NEXT in base64, così dopo Discord torni sul servizio che stavi usando.
+  const state = btoa(unescape(encodeURIComponent(NEXT)));
+  const url = "https://discord.com/api/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID + "&redirect_uri=" + encodeURIComponent(DISCORD_REDIRECT_URI) + "&response_type=code&scope=identify%20email&state=" + encodeURIComponent(state);
+  location.href = url;
 });
 // Toggle menu social - IDENTICO ad app-logic.js
 const toggleBtn=document.getElementById("toggle-social-menu-btn"); const cont=document.getElementById("social-buttons-container");
