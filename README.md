@@ -20,9 +20,6 @@ E sul nostro sottodominio ufficiale: https://c22x-labs.nxtdev.xyz
 ## Staff
 
 - **Castell22x** — Founder
-- **Anonimo 1** — Tester
-- **Anonimo 2** — Tester
-- Posto aperto
 
 ## Contatti
 
