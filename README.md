@@ -26,7 +26,7 @@ E sul nostro sottodominio ufficiale: https://c22x-labs.nxtdev.xyz
 
 ## Contatti
 
-- Discord: https://discord.gg/YJp2vkaK34
+- Discord: https://discord.gg/YJp2vkaK34 o https://c22x-labs.nxtdev.xyz/discord
 - Email: c22x.labs@proton.me
 
 Fatto con il 💜 da Castell22x
