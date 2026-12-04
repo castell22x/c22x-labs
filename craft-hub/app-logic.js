@@ -13,7 +13,7 @@ let fallbackPosts = [], userBlocklist = null;
 let isAudioEnabled = true, isSaveLoginEnabled = true, audioCtx = null, audioUnlocked = false;
 try { if (firebaseConfig.apiKey !== "" && typeof firebase !== 'undefined') { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth(); } } catch (e) { console.warn("Errore Firebase:", e); }
 // ===== SSO =====
-const HUB_URL = "https://c22x-craft-hub.castell22x.workers.dev";
+const HUB_URL = "https://c22x-labs.nxtdev.xyz/craft-hub";
 const LABS_BASE = "https://c22x-labs.nxtdev.xyz";
 const WORKER_BASE = "https://c22x-labs-backend.castell22x.workers.dev";
 const SSO_LOGIN_URL = LABS_BASE + "/login?next=" + encodeURIComponent(HUB_URL);
