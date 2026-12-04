@@ -1,4 +1,88 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=https://castell22x.github.io/c22x-pass-gen">
-<link rel="canonical" href="https://castell22x.github.io/c22x-pass-gen">
+<html lang="it">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C22x Pass Gen // Generatore Password Sicure</title>
+    <style>
+        /* ===== C22x Pass Gen — palette dal logo =====
+           Rosa logo: #FF7AB8 / #F472B6  |  Rosa scuro: #E84393
+           Nero logo: #0A0A0C / #0F0F14  |  Bianco: #FFFFFF */
+        :root{
+          --pink:#FF7AB8; --pink-strong:#F472B6; --pink-dark:#E84393;
+          --bg:#0A0A0C; --card:#121218; --card-2:#1A1A22;
+          --text:#FFFFFF; --muted:#C9C9D1; --border:rgba(255,122,184,.45);
+        }
+        *{ box-sizing:border-box; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px 0; }
+        .container { background-color: var(--card); border: 2px solid var(--pink); box-shadow: 0 0 28px rgba(255,122,184,.25), 0 20px 50px rgba(0,0,0,.6); padding: 25px; border-radius: 20px; text-align: center; max-width: 520px; width: 90%; }
+        .brand-logo { width: 100%; max-width: 320px; height: auto; margin-bottom: 6px; border-radius: 16px; display:block; margin-left:auto; margin-right:auto; }
+        h1 { font-size: 1.8rem; margin: 10px 0 5px 0; letter-spacing: 2px; }
+        h1 .c22x{ color:#fff; font-weight:900; }
+        h1 .x{ color:var(--pink); }
+        h1 .passgen{ color:var(--pink); font-weight:400; }
+        .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; letter-spacing:.5px; }
+        .subtitle b{ color:var(--pink); }
+        .form-group { margin-bottom: 12px; text-align: left; font-size: 0.85rem; }
+        label { display: block; margin-bottom: 5px; color: var(--muted); font-weight: bold; }
+        input[type="text"], select { background-color: var(--bg); border: 1px solid var(--pink); color: var(--text); padding: 10px; font-family: inherit; width: 100%; border-radius: 10px; outline: none; box-sizing: border-box; font-size: 0.95rem; }
+        input[type="text"]:focus, select:focus{ box-shadow:0 0 0 3px rgba(255,122,184,.25); }
+        input::placeholder{ color:#8a8a95; }
+        .btn-container { display: flex; gap: 10px; justify-content: center; margin-top: 15px; flex-wrap:wrap; }
+        button { background-color: var(--pink); color: #0A0A0C; border: none; padding: 12px 18px; font-family: inherit; font-weight: 800; cursor: pointer; border-radius: 12px; transition: 0.2s; font-size: 0.85rem; letter-spacing: 1px; }
+        button:hover { background-color: #ffffff; box-shadow: 0 0 14px var(--pink); }
+        button:active{ transform:scale(.98); }
+        button.btn-secondary { background-color: var(--card-2); color: var(--pink); border: 1px solid var(--pink); }
+        button.btn-secondary:hover{ background:#fff; color:#0A0A0C; }
+        .result-box { margin-top: 20px; padding: 12px; background-color: var(--bg); border-left: 4px solid var(--pink); border-radius: 0 10px 10px 0; text-align: left; display: none; font-size: 0.8rem; line-height: 1.5; }
+        .password-display-wrapper { display: flex; gap: 8px; margin-top: 8px; }
+        .password-display { font-size: 1.05rem; color: #ffffff; font-weight: bold; background: var(--card-2); padding: 10px; border-radius: 10px; text-align: center; border: 1px dashed var(--pink); letter-spacing: 1.5px; word-break: break-all; flex-grow: 1; }
+        .btn-copy { background-color: var(--pink); color: #0A0A0C; padding: 8px 12px; font-size: 0.8rem; margin-top: 0; }
+        .loading { color: var(--muted); font-style: italic; }
+        .terminal-footer { margin-top: 25px; font-size: 0.85rem; border-top: 1px dashed #2a2a33; padding-top: 15px; }
+        .credits-link { color: var(--pink); text-decoration: none; font-weight: bold; transition: 0.2s; }
+        .credits-link:hover { color: #ffffff; text-shadow: 0 0 10px var(--pink); }
+        .strength{ margin-top:10px; font-size:.78rem; color:var(--muted); }
+        .strength b{ color:var(--pink); }
+        @media (max-width:480px){ h1{ font-size:1.45rem; } .btn-container button{ flex:1; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Metti il file logo-passgen.jpg nella stessa cartella con nome logo.png, oppure cambia src qui sotto -->
+    <img src="logo.png" alt="C22x Pass Gen Logo" class="brand-logo">
+    <h1><span class="c22x">C22<span class="x">x</span></span> <span class="passgen">PassGen</span></h1>
+    <div class="subtitle">[ SYSTEM STATUS: <b>GENERATORE PASSWORD SICURE</b> ]</div>
+    <div class="form-group"><label for="passLength">LUNGHEZZA PASSWORD TARGET:</label><select id="passLength"><option value="8">8 Caratteri (Sicurezza Base)</option><option value="12" selected>12 Caratteri (Consigliata)</option><option value="16">16 Caratteri (Alta Sicurezza)</option><option value="20">20 Caratteri (Livello Cloud)</option><option value="24">24 Caratteri (Massima Sicurezza)</option></select></div>
+    <div class="form-group"><label for="customSymbols">CARATTERI SPECIALI DA INCLUDERE (Lascia vuoto per escluderli):</label><input type="text" id="customSymbols" value="!@#_-$%*" placeholder="Solo lettere e numeri"></div>
+    <div class="btn-container"><button type="button" onclick="generaPasswordVera()">🔐 GENERA PASSWORD SICURA</button><button type="button" class="btn-secondary" onclick="resetForm()">PULISCI</button></div>
+    <div class="result-box" id="outputConsole"></div>
+    <div class="terminal-footer"><a href="https://c22x-labs.nxtdev.xyz" target="_blank" class="credits-link">C22x Pass Gen — By C22x Labs</a></div>
+</div>
+<script>
+function generaPasswordVera() {
+    const lengthSelect = document.getElementById('passLength'); const symbolsInput = document.getElementById('customSymbols'); const outputBox = document.getElementById('outputConsole');
+    let lunghezzaTarget = parseInt(lengthSelect.value); let caratteriSpeciali = symbolsInput.value.trim();
+    outputBox.style.display = "block"; outputBox.innerHTML = `<span class="loading">> GENERANDO PASSWORD AD ALTA ENTROPIA...</span>`;
+    const lettereMinuscole = "abcdefghijklmnopqrstuvwxyz"; const lettereMaiuscole = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; const numeri = "0123456789";
+    let poolTotale = lettereMinuscole + lettereMaiuscole + numeri; if (caratteriSpeciali.length > 0) { poolTotale += caratteriSpeciali; }
+    let passwordGenerata = "";
+    // crypto.getRandomValues = piu sicuro di Math.random()
+    const rand = new Uint32Array(lunghezzaTarget);
+    try { crypto.getRandomValues(rand); } catch(e){ for(let i=0;i<lunghezzaTarget;i++) rand[i]=Math.floor(Math.random()*4294967296); }
+    for (let i = 0; i < lunghezzaTarget; i++) { passwordGenerata += poolTotale.charAt(rand[i] % poolTotale.length); }
+    setTimeout(() => { outputBox.innerHTML = `<strong>ALGORITMO:</strong> C22X PASSGEN // RANDOM_ENTROPY_GEN<br><strong>LUNGHEZZA EFFETTIVA:</strong> ${lunghezzaTarget} CARATTERI<br><strong>PASSWORD GENERATA:</strong><div class="password-display-wrapper"><div class="password-display" id="finalPass">${passwordGenerata}</div><button type="button" class="btn-copy" id="copyBtn" onclick="copiaPassword()">COPIA</button></div><div class="strength">La password non viene salvata ne inviata online. <b>Copiala e conservala in un luogo sicuro.</b></div>`; }, 350);
+}
+function copiaPassword() {
+    const passwordTesto = document.getElementById('finalPass').innerText; const btnCopia = document.getElementById('copyBtn');
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(passwordTesto).then(() => { applicaEffettoCopiato(btnCopia); }).catch(() => { eseguiCopiaFallback(passwordTesto, btnCopia); }); }
+    else { eseguiCopiaFallback(passwordTesto, btnCopia); }
+}
+function eseguiCopiaFallback(testo, bottone) {
+    const elementoTemporaneo = document.createElement("textarea"); elementoTemporaneo.value = testo; elementoTemporaneo.style.position = "fixed"; document.body.appendChild(elementoTemporaneo); elementoTemporaneo.select();
+    try { document.execCommand("copy"); applicaEffettoCopiato(bottone); } catch { alert("Impossibile copiare."); } document.body.removeChild(elementoTemporaneo);
+}
+function applicaEffettoCopiato(bottone) { bottone.innerText = "COPIATO!"; bottone.style.backgroundColor = "#ffffff"; bottone.style.color = "#0A0A0C"; setTimeout(() => { bottone.innerText = "COPIA"; bottone.style.backgroundColor = "#FF7AB8"; bottone.style.color = "#0A0A0C"; }, 1500); }
+function resetForm() { document.getElementById('outputConsole').style.display = "none"; document.getElementById('outputConsole').innerHTML = ""; }
+</script>
+</body>
+</html>
