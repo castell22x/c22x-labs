@@ -1,6 +1,6 @@
 // C22X CRAFT HUB - APP LOGIC (v1.4 - FIX eliminazione account + audio + vibrazione)
 const MINECRAFT_SERVER_IP = "zetacraft-ita.aternos.me";
-const APP_SHARE_URL = "https://c22x-craft-hub.castell22x.workers.dev";
+const APP_SHARE_URL = "https://c22x-labs.nxtdev.xyz/craft-hub";
 const SUPPORT_EMAIL = 'c22x.labs@proton.me';
 const CONSENT_VERSION = '2.0';
 const LEGAL_PAGE = 'https://c22x-labs.nxtdev.xyz/docs/index.html';
