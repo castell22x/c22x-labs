@@ -11,6 +11,12 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
+    <div style="background:#FFD500; color:#000; padding:12px; text-align:center; font-weight:bold;">
+  ⚠ SITO IN TEST PRIVATO - NON APERTO AL PUBBLICO<br>
+  Accesso solo per test, con supervisione di un genitore.<br>
+  Per informazioni: c22x.labs@proton.me
+</div>
+
     <div id="version-modal" class="modal-overlay hidden">
         <div class="modal-card" style="max-width: 400px; width: 90%; padding: 0; overflow: hidden; border-radius: 16px;">
             <div class="modal-glow"></div>
@@ -46,10 +52,7 @@
                 <textarea id="edit-bio" class="app-input" rows="2" placeholder="Raccontaci qualcosa di te..." style="resize: none; font-family: inherit;"></textarea>
                 <label style="font-size: 10px; color: #00d4ff;">Email</label>
                 <input type="email" id="edit-email" class="app-input" placeholder="La tua email">
-                <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
-                    <input type="checkbox" id="edit-show-email" style="cursor: pointer;">
-                    <label for="edit-show-email" style="font-size: 10px; color: #ccc; cursor: pointer;">Mostra la mia email alla community</label>
-                </div>
+                <p style="font-size: 9px; color: #aaa; margin-top: 4px;">🔒 La tua email resta sempre privata e non viene mai mostrata alla community.</p>
                 <label style="font-size: 10px; color: #00d4ff; margin-top: 4px;">Nuova Password (lascia vuoto per non cambiare)</label>
                 <input type="password" id="edit-password" class="app-input" placeholder="Nuova password">
                 <button type="button" id="delete-account-btn" class="liquid-btn" style="width: 100%; margin-top: 10px; padding: 8px; background: rgba(255,71,87,0.3); border: 1px solid #ff4757; font-size: 10px;">🗑 RICHIEDI CANCELLAZIONE ACCOUNT</button>
@@ -106,10 +109,6 @@
                         <span style="font-size: 9px; color: #aaa; display: block;">🛡 RUOLO</span>
                         <strong id="pub-profile-role" style="font-size: 12px; color: #fff;">USER</strong>
                     </div>
-                </div>
-                <div id="pub-profile-email-container" style="margin-top: 10px; display: none; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px;">
-                    <span style="font-size: 9px; color: #aaa; display: block; font-weight: bold;">EMAIL DI CONTATTO</span>
-                    <span id="pub-profile-email" style="font-size: 11px; color: #00d4ff; word-break: break-all;">-</span>
                 </div>
                 <button id="pub-profile-block-btn" type="button" class="liquid-btn" style="width: 100%; margin-top: 10px; padding: 10px; font-weight: bold; cursor: pointer;">🚫 BLOCCO</button>
             </div>
@@ -177,6 +176,12 @@
                             <span style="font-size: 9px; color: #aaa;">Verrai portato su c22x-labs.nxtdev.xyz e poi tornerai qui già loggato. Accettando dichiari di avere almeno 14 anni e accetti i <a href="https://c22x-labs.nxtdev.xyz/docs/index.html#termini" target="_blank" style="color:#00d4ff;">Termini</a> e la <a href="https://c22x-labs.nxtdev.xyz/docs/index.html#privacy" target="_blank" style="color:#00d4ff;">Privacy</a>.</span>
                         </div>
                     </div>
+                    
+                    <div style="background: rgba(255,213,0,0.12); border: 1px solid rgba(255,213,0,0.5); padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; font-size: 10px; color: #fff; line-height: 1.6; text-align: left;">
+  <strong>🛡 MODERAZIONE REALE</strong><br>
+  I filtri automatici non bastano. Lo staff controlla davvero le segnalazioni e rimuove entro <strong>24-48 ore</strong> post e commenti con insulti, bullismo, foto di minori, dati personali o link pericolosi. Se vedi qualcosa di grave, usa il pulsante 🚩 Segnala e scrivi a <strong>c22x.labs@proton.me</strong>.
+</div>
+                    
                     <div style="display: flex; gap: 6px; margin-bottom: 15px;">
                         <button type="button" id="filter-all-btn" class="liquid-btn" onclick="setPostFilter('all')" style="flex: 1; font-size: 10px; padding: 8px; background: rgba(0,212,255,0.2); border: 1px solid #00d4ff;">🌐 TUTTI</button>
                         <button type="button" id="filter-staff-btn" class="liquid-btn" onclick="setPostFilter('staff')" style="flex: 1; font-size: 10px; padding: 8px; background: linear-gradient(135deg, #00d4ff, #0077ff);">🛡 STAFF</button>
@@ -193,7 +198,14 @@
             </div>
             <div id="tab-minecraft" class="tab-panel">
                 <div class="live-clock-badge"><div class="status-indicator-container" title="Server Online"><div class="pulse-dot"></div><span class="status-label">ONLINE</span></div><span id="realtime-clock">00:00:00</span></div>
-                <div class="info-alert" style="background: rgba(0, 150, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3);"><div class="alert-body" style="font-size: 11px; line-height: 1.5; color: #fff; text-align: center;">Per accendere il server usare le credenziali Ufficiali Aternos inserite nel server Discord Ufficiale</div></div>
+                <div class="info-alert" style="background: rgba(0, 150, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3);"><div class="alert-body" style="font-size: 11px; line-height: 1.5; color: #fff; text-align: center;">Il server può essere spento. Per accenderlo contatta lo staff.</div></div>
+                
+                <div style="background: rgba(255,213,0,0.12); border: 1px solid rgba(255,213,0,0.5); padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; font-size: 10px; color: #fff; line-height: 1.6; text-align: left;">
+  <strong>🎮 SERVER MINECRAFT / ATERNOS</strong><br>
+  Il server è ospitato su Aternos, un servizio di terzi con le sue regole. Il server è <strong>gratuito</strong>: niente soldi, niente rank a pagamento, niente vantaggi in gioco venduti (regole Mojang). Bullismo, cheat e condivisione di IP o dati personali sono vietati.<br><br>
+  <strong>💬 DISCORD UFFICIALE</strong><br>
+  Il server Discord ufficiale <strong>non</strong> è coperto dai nostri documenti legali: lì valgono i Termini e le Linee guida di Discord. Le credenziali del server non vengono mai pubblicate su Discord o altrove: per accendere il server contatta solo lo staff.
+</div>
                 <div class="ip-copy-card" id="copy-ip-card"><div class="ip-info"><span class="ip-title">INDIRIZZO IP SERVER</span><span class="ip-address">zetacraft-ita.aternos.me</span></div><button class="ip-copy-btn"><span id="copy-btn-text">📋 COPIA IP</span></button></div>
                 <div class="link-bypass-box">
                     <p>Unisciti alla nostra community per rimanere aggiornato e avviare il server:</p>
@@ -240,5 +252,6 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("firebase-messaging-sw.js").catch(function(e){ console.warn("SW non registrato:", e); });
 }
 </script>
+<footer style="text-align:center; font-size:10px; color:#aaa; padding:16px 12px;">© 2026 Castell22x - Tutti i diritti riservati. Vietata la copia senza autorizzazione.</footer>
 </body>
 </html>
